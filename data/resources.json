@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Ayushman Bharat PM-JAY",
+    "description": "Official beneficiary and scheme information portal.",
+    "url": "https://beneficiary.nha.gov.in/"
+  },
+  {
+    "name": "Pradhan Mantri Bhartiya Janaushadhi Pariyojana",
+    "description": "Official Jan Aushadhi programme information.",
+    "url": "https://janaushadhi.gov.in/"
+  },
+  {
+    "name": "eSanjeevani",
+    "description": "Government telemedicine service portal.",
+    "url": "https://esanjeevani.mohfw.gov.in/"
+  },
+  {
+    "name": "Health Facility Registry",
+    "description": "Official health facility registry.",
+    "url": "https://hfr.abdm.gov.in/"
+  }
+]

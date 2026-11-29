@@ -1,0 +1,20 @@
+[
+  {
+    "id": "DEMO-001",
+    "name": "Sample Record A",
+    "ingredient": "Example ingredient alpha",
+    "type": "fictional_demo"
+  },
+  {
+    "id": "DEMO-002",
+    "name": "Sample Record B",
+    "ingredient": "Example ingredient beta",
+    "type": "fictional_demo"
+  },
+  {
+    "id": "DEMO-003",
+    "name": "Sample Record C",
+    "ingredient": "Example ingredient gamma",
+    "type": "fictional_demo"
+  }
+]

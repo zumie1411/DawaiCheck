@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>DawaiCheck — Health Information Access</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">✚</span><span>DawaiCheck</span><span class="brand-tag">HEALTH INFORMATION ACCESS</span></a>
+  <div class="toolbar">
+    <label class="sr-only" for="language">Choose language</label>
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी · Hindi</option>
+      <option value="bn">বাংলা · Bengali</option>
+      <option value="ta">தமிழ் · Tamil</option>
+      <option value="te">తెలుగు · Telugu</option>
+      <option value="mr">मराठी · Marathi</option>
+      <option value="bho">भोजपुरी · Bhojpuri</option>
+    </select>
+    <button class="button button-quiet" id="listenBtn" type="button">◖ Listen</button>
+  </div>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">PUBLIC HEALTH INFORMATION, MADE ACCESSIBLE</span></p>
+      <h1 id="heroTitle">Healthcare information should be easier to understand.</h1>
+      <p class="hero-text" id="heroText">DawaiCheck brings public healthcare resources, accessible explanations and language support into one simple place.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#resources"><span id="exploreBtnText">Explore resources</span> <span>↗</span></a>
+        <a class="button button-outline" href="#accessibility" id="documentBtn">Document accessibility</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="cross-card"><span class="big-cross">✚</span><span class="cross-caption">INFORMATION<br>FOR EVERYONE</span></div>
+      <div class="float-pill pill-one">EN</div><div class="float-pill pill-two">தமிழ்</div><div class="float-pill pill-three">हिन्दी</div>
+      <div class="art-caption">ACCESS · CLARITY · INCLUSION</div>
+    </div>
+    <div class="hero-stats">
+      <div><strong>07</strong><span data-i18n="statLanguages">LANGUAGES</span></div>
+      <div><strong>24/7</strong><span data-i18n="statAccess">SELF-SERVICE ACCESS</span></div>
+      <div><strong>01</strong><span data-i18n="statHub">INFORMATION HUB</span></div>
+    </div>
+  </section>
+
+
+  <section class="voice-first-section" id="voice-first" aria-labelledby="voiceFirstTitle">
+    <div class="voice-first-heading">
+      <p class="eyebrow">ACCESSIBILITY MODE / 04</p>
+      <h2 id="voiceFirstTitle" data-i18n="voiceModeTitle">Use DawaiCheck without typing</h2>
+      <p data-i18n="voiceModeIntro">Tap a large button, speak, listen or ask someone to help.</p>
+    </div>
+    <div class="voice-mode-toolbar">
+      <button class="button button-outline" id="noReadModeBtn" type="button" aria-pressed="false">
+        <span aria-hidden="true">◉</span> <span data-i18n="noReadMode">Simple picture mode</span>
+      </button>
+      <button class="button button-outline" id="caregiverModeBtn" type="button" aria-pressed="false">
+        <span aria-hidden="true">♧</span> <span data-i18n="caregiverMode">Someone is helping me</span>
+      </button>
+    </div>
+    <div class="voice-action-grid">
+      <button class="voice-action-card voice-action-primary" id="voiceCommandBtn" type="button">
+        <span class="voice-action-icon" aria-hidden="true">🎙️</span>
+        <strong data-i18n="speakAction">Speak to DawaiCheck</strong>
+        <span data-i18n="speakHint">Say “open resources” or “help”</span>
+      </button>
+      <button class="voice-action-card" id="guidedListenBtn" type="button">
+        <span class="voice-action-icon" aria-hidden="true">🔊</span>
+        <strong data-i18n="listenAction">Listen to guidance</strong>
+        <span data-i18n="listenHint">Hear what DawaiCheck can do</span>
+      </button>
+      <label class="voice-action-card camera-action" for="medicineCameraInput">
+        <span class="voice-action-icon" aria-hidden="true">📷</span>
+        <strong data-i18n="scanAction">Scan a medicine label</strong>
+        <span data-i18n="scanHint">Take a picture to extract printed text</span>
+        <input id="medicineCameraInput" type="file" accept="image/*" capture="environment">
+      </label>
+      <button class="voice-action-card" id="helperPromptBtn" type="button">
+        <span class="voice-action-icon" aria-hidden="true">🤝</span>
+        <strong data-i18n="helpAction">Get help from someone</strong>
+        <span data-i18n="helpHint">Show a simple guide for a helper</span>
+      </button>
+    </div>
+    <div class="voice-status-panel" aria-live="polite">
+      <p id="voiceStatus" data-i18n="voiceReady">Ready. Choose an action above.</p>
+      <p class="voice-command-help" data-i18n="voiceCommands">Voice commands: “home”, “resources”, “catalogue”, “listen”, or “help”.</p>
+    </div>
+    <div class="scan-result-panel" id="scanResultPanel" hidden>
+      <div class="scan-result-heading">
+        <strong data-i18n="scanResultTitle">Text found in image</strong>
+        <span class="scan-local-badge" data-i18n="processedLocally">Processed on this device</span>
+      </div>
+      <p id="scanStatus" aria-live="polite" data-i18n="scanWaiting">Choose a clear photo of a label.</p>
+      <pre id="scanText" class="scan-text" hidden></pre>
+      <p class="scan-safety-note" data-i18n="scanSafety">Text extraction is not medicine verification. Check all information with a qualified pharmacist or clinician. Your image is not uploaded by this feature.</p>
+    </div>
+    <div class="caregiver-panel" id="caregiverPanel" hidden>
+      <h3 data-i18n="caregiverTitle">A simple guide for the person helping</h3>
+      <ol>
+        <li data-i18n="careStep1">Ask the person which language they understand best.</li>
+        <li data-i18n="careStep2">Use the large Listen button and let them hear the explanation.</li>
+        <li data-i18n="careStep3">For medicine decisions, contact a qualified pharmacist or clinician.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="catalogue">
+    <div class="section-heading"><div><p class="eyebrow">01 / <span data-i18n="catalogueTag">CATALOGUE DEMO</span></p><h2 data-i18n="catalogueTitle">Explore the sample catalogue</h2></div><p class="section-intro" data-i18n="catalogueIntro">Try the search using fictional sample records. These are demonstration entries, not real products or prices.</p></div>
+    <div class="search-panel">
+      <div class="search-row"><label class="sr-only" for="medicineSearch">Search sample records</label><input id="medicineSearch" type="search" placeholder="Search sample records…" autocomplete="off"><button class="button button-primary" id="searchBtn" type="button">Search</button></div>
+      <div id="medicineResults" class="results" aria-live="polite"><div class="empty-state"><span class="empty-icon">⌕</span><span data-i18n="searchHint">Search the demo catalogue to see sample results.</span></div></div>
+      <p class="notice"><span>!</span><span data-i18n="medicineWarning">A matching ingredient does not prove that products are interchangeable. Ask a qualified pharmacist or clinician before making medicine decisions.</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="section-heading"><div><p class="eyebrow">02 / <span data-i18n="resourcesTag">PUBLIC SERVICES</span></p><h2 data-i18n="resourcesTitle">Government health resources</h2></div><p class="section-intro" data-i18n="resourcesIntro">Go directly to official portals for current eligibility, services and programme information.</p></div>
+    <div class="resource-grid">
+      <a class="resource-card" href="https://beneficiary.nha.gov.in/" target="_blank" rel="noopener"><span class="resource-icon">＋</span><span class="resource-label">GOVERNMENT SCHEME</span><h3>Ayushman Bharat PM-JAY</h3><p>Official beneficiary portal and scheme information.</p><span class="card-link">Open official portal ↗</span></a>
+      <a class="resource-card" href="https://janaushadhi.gov.in/" target="_blank" rel="noopener"><span class="resource-icon">⌂</span><span class="resource-label">MEDICINE ACCESS</span><h3>Pradhan Mantri Bhartiya Janaushadhi Pariyojana</h3><p>Official information about the Jan Aushadhi initiative.</p><span class="card-link">Open official portal ↗</span></a>
+      <a class="resource-card" href="https://esanjeevani.mohfw.gov.in/" target="_blank" rel="noopener"><span class="resource-icon">◉</span><span class="resource-label">TELEMEDICINE</span><h3>eSanjeevani</h3><p>Government telemedicine service information.</p><span class="card-link">Open official portal ↗</span></a>
+      <a class="resource-card" href="https://hfr.abdm.gov.in/" target="_blank" rel="noopener"><span class="resource-icon">⌖</span><span class="resource-label">HEALTH FACILITIES</span><h3>Health Facility Registry</h3><p>Official registry for health facility information.</p><span class="card-link">Open official portal ↗</span></a>
+    </div>
+  </section>
+
+  <section class="section accessibility-section" id="accessibility">
+    <div class="section-heading"><div><p class="eyebrow">03 / <span data-i18n="accessTag">ACCESSIBILITY</span></p><h2 data-i18n="accessTitle">Make information easier to access</h2></div><p class="section-intro" data-i18n="accessIntro">Choose a language and listen to a short explanation. Speech depends on language voices installed on your device.</p></div>
+    <div class="access-grid">
+      <div class="access-card"><span class="access-number">A / 01</span><div class="access-symbol">◖</div><h3 data-i18n="listenTitle">Listen to information</h3><p data-i18n="listenDesc">Hear a short introduction in your selected language.</p><button class="button button-primary" id="listenAgainBtn" type="button" data-i18n="listenNow">▶ Listen now</button></div>
+      <div class="access-card"><span class="access-number">A / 02</span><div class="access-symbol">文</div><h3 data-i18n="languageTitle">Language support</h3><p data-i18n="languageDesc">Switch between English, Hindi, Bengali, Tamil, Telugu, Marathi and Bhojpuri.</p><a class="text-link" href="#home" data-i18n="chooseLanguage">Choose language ↑</a></div>
+      <div class="access-card"><span class="access-number">A / 03</span><div class="access-symbol">▤</div><h3 data-i18n="documentTitle">Document selection demo</h3><p data-i18n="documentDesc">Select a file to preview its name and size. This demo does not upload, store, OCR or interpret medical documents.</p><label class="file-picker"><span data-i18n="chooseFile">Choose a file</span><input type="file" id="documentInput" accept=".pdf,.png,.jpg,.jpeg"><small id="fileName">No file selected</small></label><p class="file-status" id="fileStatus" aria-live="polite"></p></div>
+    </div>
+  </section>
+  <section class="disclaimer"><span class="disclaimer-icon">i</span><div><strong data-i18n="disclaimerTitle">Important information</strong><p data-i18n="disclaimerText">DawaiCheck is an information-access prototype, not a medical service. It does not diagnose, prescribe, interpret dosage instructions or recommend medicine substitutions. Always consult a qualified healthcare professional for medical decisions.</p></div></section>
+</main>
+<footer><a class="footer-brand" href="#home">✚ DawaiCheck</a><span>ACCESSIBLE PUBLIC HEALTH INFORMATION</span><span>DEMO PROTOTYPE · 2026</span></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
