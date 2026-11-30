@@ -1,52 +1,206 @@
-# DawaiCheck — Final Prototype Package
+# DawaiCheck 🌿
+### Making Health Information Easier to Understand, Access and Navigate
 
-## What this prototype does
-- Provides an accessible, responsive information hub.
-- Includes interface text in English, Hindi, Bengali, Tamil, Telugu, Marathi and Bhojpuri.
-- Offers browser text-to-speech for the selected language **when a compatible voice is installed on the device**.
-- Links users to official public healthcare portals.
-- Includes a clearly labelled fictional catalogue demonstration.
-- Includes a document-selection demonstration; the backend endpoint accepts metadata but does not save, OCR, interpret, or provide medical advice about the document.
+<p align="center">
+  <strong>An accessibility-first, multilingual health information navigator</strong>
+</p>
 
-## Run locally on Windows (PowerShell)
-Open this project folder in VS Code. In the VS Code terminal, run:
+<p align="center">
+  Built for the <strong>AWS ShipIt Challenge</strong> · Techfest IIT Bombay
+</p>
 
-```powershell
-cd backend
-python -m venv .venv
+---
+
+## 🌐 Live Prototype
+
+**Try DawaiCheck:**  
+https://staging.d17d01qpg8hrfz.amplifyapp.com/index.html
+
+**Source Code:**  
+https://github.com/zumie1411/DawaiCheck
+
+---
+
+## 💡 The Problem
+
+Access to health information is not equal for everyone.
+
+For many people in India, understanding health-related information can be difficult because of:
+
+- Language barriers and limited access to information in familiar languages.
+- Complex medical terminology.
+- Digital literacy challenges.
+- Difficulty navigating online health resources.
+- Accessibility barriers for people who prefer audio-based guidance.
+
+Information may be available online, but that does not necessarily mean everyone can understand or use it.
+
+## 💚 Our Solution
+
+**DawaiCheck** is an accessibility-first health information navigator designed to make general health information easier to understand and navigate.
+
+It aims to reduce language and digital-access barriers through a simple interface, multilingual options, audio support and links to useful health resources.
+
+The goal is simple: make health information more approachable, especially for people who may find conventional digital platforms difficult to use.
+
+## ✨ Key Features
+
+| Feature | What it does |
+|---|---|
+| 🌍 Multilingual Interface | Provides language options to make navigation more accessible. |
+| 🔊 Audio Assistance | Uses browser-based speech features to read supported content aloud. |
+| 🧩 Simplified Information | Presents information in a more approachable format. |
+| 📄 Document Assistance Demo | Provides a basic document-upload interaction without medical interpretation. |
+| 🔎 Text Recognition | Includes browser-based OCR functionality for supported English text. |
+| 🏥 Health Resources | Provides access to structured health information and facility resources. |
+| ♿ Accessibility-First Design | Focuses on straightforward navigation and usability. |
+
+*Language availability and speech quality depend on the browser, device and installed speech voices. OCR currently focuses on English text.*
+
+## 🇮🇳 Designed with Accessibility in Mind
+
+India's linguistic and digital diversity makes accessible information especially important.
+
+DawaiCheck considers users who:
+
+- Prefer information in familiar languages.
+- Find lengthy written instructions difficult to navigate.
+- Benefit from audio-based interaction.
+- Need a simpler way to discover health-related resources.
+- May require assistance from a family member or caregiver.
+
+We want technology to reduce barriers, not create new ones.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Responsive interface and styling |
+| JavaScript | Frontend functionality |
+| Flask | Python backend API |
+| JSON | Structured resource and demo data |
+| Tesseract.js | Browser-based text recognition |
+| Web Speech API | Browser-supported speech features |
+| AWS Amplify | Frontend hosting |
+
+## ☁️ AWS Deployment
+
+The DawaiCheck frontend is deployed using **AWS Amplify**.
+
+**Live deployment:**  
+https://staging.d17d01qpg8hrfz.amplifyapp.com/index.html
+
+The repository also includes a Flask backend and a prepared AWS Lambda Web Function deployment package.
+
+Backend deployment and frontend-to-backend integration are not yet confirmed as operational. We distinguish the deployed frontend from the prepared backend components rather than claiming an integration that has not been verified.
+
+## 📁 Project Structure
+
+```text
+DawaiCheck/
+│
+├── backend/
+│   ├── app.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── data/
+│   ├── demo_records.json
+│   ├── facilities.json
+│   └── resources.json
+│
+├── submission/
+│   ├── IDEA_BRIEF.md
+│   ├── AWS_BUILD_SUMMARY.md
+│   └── DEMO_SCRIPT.md
+│
+├── backend.zip
+├── frontend.zip
+└── README.md
 ```
 
-If PowerShell blocks activation, run:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+## 🚀 Run Locally
+
+### Requirements
+- Python 3
+- pip
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/zumie1411/DawaiCheck.git
+cd DawaiCheck
 ```
 
-If `pip.exe` is blocked by Windows Application Control, try:
-```powershell
-python -m pip install -r requirements.txt
+### 2. Install backend dependencies
+
+```bash
+py -m pip install -r backend/requirements.txt
 ```
-If that is also blocked, do not bypass your institution/device security controls. Use an approved Python environment or another personal computer.
 
-Start the app:
-```powershell
-python app.py
+### 3. Start the Flask application
+
+```bash
+py backend/app.py
 ```
-Open **http://127.0.0.1:5000** in Chrome. Do not open `frontend/index.html` by double-clicking when testing the backend.
 
-## Quick API checks
-- `GET /api/health`
-- `GET /api/resources`
-- `GET /api/facilities`
-- `GET /api/demo-records`
+### 4. Open the application
 
-## Language / audio limitation
-The interface translations are included in the frontend. Speech is generated by the browser/device's installed speech voices. A Bhojpuri speech voice may not be available on every device; the app must not pretend Hindi speech is Bhojpuri. If a compatible voice is missing, the browser may not speak that language. Browser speech support varies by operating system and browser.
+Visit:
 
-## Important safety and data limitations
-DawaiCheck is an information-access prototype, not a medical service. It does not diagnose, prescribe, interpret dosage instructions, recommend medicine substitutions, or establish that two products are interchangeable. A shared ingredient alone does not prove clinical equivalence. Users must consult a qualified healthcare professional for medical decisions.
+```text
+http://127.0.0.1:5000/
+```
 
-The sample catalogue records are fictional and must not be presented as real medicines, real prices, verified savings, or clinical recommendations. The current document demo does not perform OCR and does not store documents.
+## 🔒 Responsible Use & Limitations
 
-## AWS status
-**AWS deployment is not included or completed in this package.** Do not claim that the application is hosted on AWS or that AWS services are connected. The AWS build summary in `submission/AWS_BUILD_SUMMARY.md` accurately records this status. Only update it after you have actually deployed and tested the application in your own AWS account, with permission and billing checked.
+DawaiCheck is an educational prototype for improving access to general health information.
+
+- It is not a medical diagnosis system.
+- It does not prescribe medicines or recommend dosages.
+- Document upload demonstrations do not constitute medical document verification.
+- Demo records are illustrative and must not be treated as verified medical data.
+- OCR output may contain recognition errors.
+- Users should consult qualified healthcare professionals for medical decisions.
+
+We believe accessibility and responsible communication must go together.
+
+## 🔭 Future Scope
+
+Potential future improvements include:
+
+- Broader Indian language support and more reliable speech options.
+- Improved offline accessibility.
+- Better document accessibility and text recognition.
+- Integration with verified public health information sources.
+- More accessible interfaces for users with different digital literacy levels.
+- A securely deployed and tested backend service.
+
+## 🎯 Hackathon
+
+**Challenge:** AWS ShipIt Challenge  
+**Event:** Techfest, IIT Bombay  
+**Project:** DawaiCheck
+
+DawaiCheck was built around one central idea:
+
+> Health information should be easier to access, understand and navigate, regardless of language or digital literacy.
+
+## 👩‍💻 Built By
+
+**Zumainaah Ahmed**
+
+BCA Student | Saroj Mohan Institute of Technology
+
+GitHub: https://github.com/zumie1411
+
+---
+
+<p align="center">
+  <strong>DawaiCheck — Making information more accessible, one interaction at a time.</strong>
+</p>
